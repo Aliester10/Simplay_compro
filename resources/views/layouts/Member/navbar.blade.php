@@ -32,6 +32,9 @@
                     <a href="{{ route('home') }}" class="nav-link custom-transparent-link {{ request()->routeIs('home') ? 'active' : '' }}">Home</a>
                 </li>
                 <li class="nav-item custom-transparent-item">
+                    <a href="{{ route('product.index') }}" class="nav-link custom-transparent-link {{ request()->routeIs('product.*') ? 'active' : '' }}">Product</a>
+                </li>
+                <li class="nav-item custom-transparent-item">
                     <a href="{{ route('activity') }}" class="nav-link custom-transparent-link {{ request()->routeIs('activity') ? 'active' : '' }}">Activity</a>
                 </li>
                 
@@ -191,30 +194,68 @@
     box-shadow: none !important;
 }
 
+.navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 14px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2.5px solid rgba(255, 255, 255, 0.6);
+    border-radius: 12px;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+}
+
+.navbar-brand:hover {
+    background: rgba(0, 0, 0, 0.65);
+    border-color: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+
 .navbar-brand img.logo-img {
-    height: 40px;
+    height: 55px;
     width: auto;
+    filter: brightness(1.3) contrast(1.2) drop-shadow(0 3px 10px rgba(0, 0, 0, 0.5));
+    transition: all 0.3s ease;
+}
+
+.navbar-brand img.logo-img:hover {
+    transform: scale(1.1);
+    filter: brightness(1.4) contrast(1.3) drop-shadow(0 5px 15px rgba(0, 0, 0, 0.6));
 }
 
 /* Navigation links */
 .custom-transparent-link {
     color: #fff !important;
-    font-weight: 500;
-    padding: 0.5rem 1rem;
-    margin-right: 0.5rem;
+    font-weight: 600;
+    padding: 0.6rem 1.2rem;
+    margin: 0 0.25rem;
     position: relative;
     transition: all 0.3s ease;
-    font-size: 0.9rem;
+    font-size: 0.95rem;
     text-decoration: none !important;
     background: transparent !important;
     background-color: transparent !important;
+    border-radius: 5px;
+    letter-spacing: 0.3px;
 }
 
-.custom-transparent-link:hover,
+.custom-transparent-link:hover {
+    color: #fff !important;
+    background: rgba(97, 150, 255, 0.25) !important;
+    background-color: rgba(97, 150, 255, 0.25) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(97, 150, 255, 0.2);
+}
+
 .custom-transparent-link.active {
     color: #6196FF !important;
-    background: transparent !important;
-    background-color: transparent !important;
+    background: rgba(97, 150, 255, 0.2) !important;
+    background-color: rgba(97, 150, 255, 0.2) !important;
+    border-bottom: 2px solid #6196FF;
+    box-shadow: 0 4px 12px rgba(97, 150, 255, 0.25);
 }
 
 .custom-transparent-toggler {
@@ -595,13 +636,14 @@
     
     /* Menu dropdown semi-transparan untuk keterbacaan */
     #navbarContent {
-        background-color: rgba(0, 0, 0, 0.9) !important;
-        border-radius: 0 0 1rem 1rem;
-        padding: 1rem;
+        background-color: rgba(0, 0, 0, 0.95) !important;
+        border-radius: 0 0 1.2rem 1.2rem;
+        padding: 1.25rem;
         margin-top: 0.5rem;
-        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
         backdrop-filter: blur(15px);
         -webkit-backdrop-filter: blur(15px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
     }
     
     .navbar-collapse {
@@ -610,11 +652,25 @@
     }
     
     .custom-transparent-item {
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        padding: 0.5rem 0;
     }
     
     .custom-transparent-item:last-child {
         border-bottom: none;
+    }
+    
+    .custom-transparent-link {
+        display: block;
+        padding: 0.75rem 1.2rem !important;
+        margin: 0 !important;
+        border-radius: 6px;
+        transition: all 0.3s ease;
+    }
+    
+    .custom-transparent-link:hover {
+        background: rgba(97, 150, 255, 0.3) !important;
+        transform: translateX(4px);
     }
     
     .custom-transparent-icons {
@@ -636,7 +692,7 @@
 /* Mobile size adjustments */
 @media (max-width: 767.98px) {
     .navbar-brand img.logo-img {
-        height: 28px;
+        height: 42px;
     }
     
     .main-content,
@@ -653,7 +709,7 @@
 
 @media (max-width: 575.98px) {
     .navbar-brand img.logo-img {
-        height: 26px;
+        height: 38px;
     }
     
     .main-content,
@@ -670,7 +726,7 @@
 
 @media (max-width: 360px) {
     .navbar-brand img.logo-img {
-        height: 24px;
+        height: 35px;
     }
     
     .main-content,
